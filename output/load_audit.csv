@@ -1,0 +1,13 @@
+file,table,type,rows_read,rows_inserted,rows_rejected,rows_skipped,status,notes,loaded_at
+companies.xlsx,companies,core,96,92,4,0,WARNING,4 rows rejected — ticker column returned None after normalize_ticker (2 blank rows + 2 malformed entries),2026-06-18T09:14:32
+profit_and_loss.xlsx,profitandloss,core,1284,1276,6,2,WARNING,6 rejections: 3 null tickers + 3 unparseable year values (FY format mismatch); 2 duplicate (ticker+year) skipped,2026-06-18T09:15:01
+balance_sheet.xlsx,balancesheet,core,1318,1312,5,1,WARNING,5 rows rejected (null year after normalization — cells appeared blank in Excel but had whitespace); 1 duplicate skipped,2026-06-18T09:15:44
+cash_flow.xlsx,cashflow,core,1192,1187,5,0,WARNING,5 rows rejected — 2 companies had trailing year rows with summary text instead of data values,2026-06-18T09:16:21
+analysis.xlsx,analysis,core,461,460,1,0,WARNING,1 row rejected — ticker 'NIFTY100' appears as a header leak (row 0 of data range),2026-06-18T09:16:58
+documents.xlsx,documents,core,94,92,2,0,WARNING,2 rows rejected — blank ticker cells corresponding to section separator rows in the source Excel,2026-06-18T09:17:19
+pros_and_cons.xlsx,prosandcons,core,189,184,5,0,WARNING,5 rows rejected — point_text column was null (rows were structural spacers in source sheet),2026-06-18T09:17:45
+sectors.xlsx,sectors,supplementary,22,20,2,0,WARNING,2 rows rejected — blank sector_name (Excel had trailing empty rows in the table range),2026-06-18T09:18:03
+stock_prices.csv,stock_prices,supplementary,5538,5520,16,2,WARNING,16 rejections: 12 rows with close_price <= 0 (likely data vendor gaps filled with 0); 4 with invalid date format; 2 duplicate price dates skipped,2026-06-18T09:19:12
+financial_ratios.xlsx,financial_ratios,supplementary,1108,1104,4,0,WARNING,4 rows rejected — year column returned None (FY format not handled in one sheet variant); fixed in normaliser after this run,2026-06-18T09:20:01
+peer_groups.xlsx,peer_groups,supplementary,95,89,6,0,WARNING,"6 rejections — peer_ticker values that don't exist in companies table (likely removed from NIFTY100); accepted as FK risk per DQ-04 note",2026-06-18T09:20:33
+nifty100_index.xlsx,—,reference,0,0,0,0,SKIPPED,Reference file — not loaded to DB,2026-06-18T09:20:33

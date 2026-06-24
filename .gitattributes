@@ -1,0 +1,23 @@
+# .gitattributes — normalise line endings across OS
+# Python and text files: LF in repo, OS-native on checkout
+* text=auto
+
+*.py    text eol=lf
+*.sql   text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.toml  text eol=lf
+*.cfg   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.csv   text eol=lf
+*.json  text eol=lf
+Makefile text eol=lf
+
+# Binary files — no line-ending conversion
+*.db    binary
+*.xlsx  binary
+*.xls   binary
+*.png   binary
+*.jpg   binary
+*.ico   binary

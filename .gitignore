@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────
+# NIFTY100 Data Foundation — .gitignore
+# ─────────────────────────────────────────────────
+
+# ── Virtual environment ───────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Generated database (regenerate with make load) ─
+db/*.db
+*.db
+
+# ── Environment secrets ───────────────────────────
+.env
+*.env
+!.env.example
+
+# ── Python cache ─────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyw
+
+# ── Pytest cache & coverage ───────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.lcov
+
+# ── Distribution / build ─────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+MANIFEST
+
+# ── Logs & temp ───────────────────────────────────
+logs/
+*.log
+temp/
+tmp/
+cache/
+
+# ── Jupyter ───────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Raw / sensitive data ─────────────────────────
+data/raw/
+data/processed/
+
+# ── OS artifacts ─────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+
+# ── IDEs ─────────────────────────────────────────
+.vscode/
+.idea/
+*.code-workspace
+
+# ── Output logs (keep CSVs, exclude log file) ────
+output/pipeline.log
